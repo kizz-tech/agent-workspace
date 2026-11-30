@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./tools/workspace check *)",
+      "Bash(./tools/workspace status *)",
+      "Bash(./tools/workspace doctor *)",
+      "Bash(./tools/workspace search *)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Read(/.local/*/token)",
+      "Read(**/.local/*/token)"
+    ],
+    "ask": [
+      "Bash(*--execute*)"
+    ]
+  },
+  "attribution": false,
+  "autoMemoryEnabled": false,
+  "disableClaudeAiConnectors": true
+}

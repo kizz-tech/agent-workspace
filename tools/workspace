@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Portable local workspace entry point; no host configuration is loaded."""
+import sys
+
+# A consumer tree must stay byte-for-byte equal to its pinned Git release.
+sys.dont_write_bytecode = True
+
+from pathlib import Path
+# python3 -I does not put the script directory on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from workspace_cli import main
+
+raise SystemExit(main(Path(__file__).resolve().parent.parent))

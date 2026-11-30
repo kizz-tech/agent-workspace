@@ -1,0 +1,49 @@
+{
+  "schema": "workspace/v5",
+  "name": "Agent workspace",
+  "prerequisites": [
+    "git",
+    "python3"
+  ],
+  "checks": {
+    "tools": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests"
+      ],
+      "effect": "local"
+    }
+  },
+  "parts": [
+    {
+      "id": "example",
+      "path": "projects/example",
+      "checks": {
+        "verify": {
+          "argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests"
+          ],
+          "effect": "local"
+        }
+      },
+      "consumers": []
+    }
+  ],
+  "products": [
+    {
+      "id": "example",
+      "parts": [
+        "example"
+      ]
+    }
+  ]
+}

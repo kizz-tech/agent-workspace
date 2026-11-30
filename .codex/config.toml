@@ -1,0 +1,20 @@
+# The workspace decides what a Codex session sees.
+# Account, model and sandbox stay in the participant's profile.
+
+[features]
+hooks = false
+memories = false
+chronicle = false
+plugins = false
+apps = false
+skill_search = false
+skill_mcp_dependency_install = false
+
+[memories]
+generate_memories = false
+use_memories = false
+
+# Removes every skill catalog entry, including ones added to a profile later.
+# AGENTS.md routes to the workspace skills by path.
+[skills]
+include_instructions = false

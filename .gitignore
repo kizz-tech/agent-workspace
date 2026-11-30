@@ -1,0 +1,31 @@
+# Workspace and product code share one Git; parts live in projects/<id>.
+.DS_Store
+__pycache__/
+*.py[cod]
+.local/
+work/
+outputs/*
+!outputs/README.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local runtime stores, dependencies and credentials stay outside the shared Git.
+.claude/*
+!.claude/settings.json
+!.claude/skills
+.codex/*
+!.codex/config.toml
+!.codex/rules/
+.venv/
+node_modules/
+credentials.json
+secrets.json
+*.sqlite
+*.sqlite3
+*.db
+*.log

@@ -1,0 +1,3 @@
+# Source materials stay byte-exact: no line-ending normalization.
+cases/**/sources/** -text
+knowledge/sources/** -text
