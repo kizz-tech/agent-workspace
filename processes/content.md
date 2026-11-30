@@ -12,7 +12,7 @@ Result — text, design, visuals, video or sound for the chosen consumer and for
    Select content by the material's goal and the recipient's experience. In an interface and a working
    message it helps understand the situation, choose an action or recover from an error.
    Keep a condition or unknown that matters for the choice in a suitable place;
-   pass an internal constraint through the consequence it requires.
+   convey an internal constraint through the consequence that matters to the recipient.
 3. Create the material while respecting accuracy, rights to sources and privacy.
    Keep the origin of reused materials and place them by the [structure](../standards/structure.md).
 4. Check the real result under the significant conditions of consumption:

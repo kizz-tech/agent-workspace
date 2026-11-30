@@ -21,4 +21,4 @@ When needed: an answer from the past or the reasons for an existing design are n
 7. [Verify](verification.md) the significant conclusion and [finalize](finalize.md) the chosen transfer.
 
 Leave unadapted archives available for the next question.
-Absence of a past does not prevent fixing an honest current starting point.
+Absence of a past does not prevent recording an honest current starting point.

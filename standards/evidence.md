@@ -1,6 +1,6 @@
 # Evidence and proof
 
-When needed: a claim, conclusion, check or outcome rests on a ground.
+When needed: a claim, conclusion, check or outcome rests on evidence.
 
 | Content | Meaning |
 | --- | --- |
@@ -26,7 +26,7 @@ A plan and a preview do not replace execution. Reading code and reviewing a docu
 do not by themselves confirm the execution or behaviour of an implementation or a model.
 Tests, commit, push, external acceptance, delivery, runtime and business effect are
 different statements; "works" refers to the checked scope.
-The volume of the ground is proportionate to the claim and the consequences of an error.
+The amount of evidence is proportionate to the claim and the consequences of an error.
 A changeable result (number of tests, size, hash, duration) stays in the report or the command
 output; a maintained document names the command and the scope, it does not copy the number.
 

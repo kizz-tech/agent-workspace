@@ -6,7 +6,7 @@ The model sets the goal; the actual implementation checks feasibility and transi
 
 1. Establish the result, the owner and the applicable commitments. For a gap,
    [context](shared/context.md) helps; a known narrow edit starts with the owner.
-   If the work will outlive the context — keep it in a [case](../cases/README.md) with a sign of done.
+   If the work will outlive the context — keep it in a [case](../cases/README.md) with a done criterion.
 2. Before a local edit understand the cause and the target responsibility.
    Code boundaries are set by the [architecture](../standards/architecture.md); take a significant choice
    through [design](decision-design.md). Choose the minimal complete step.
@@ -14,7 +14,7 @@ The model sets the goal; the actual implementation checks feasibility and transi
    of [material](content.md) to the affected part.
    Compatibility and temporary duplication need a proven consumer, state
    or risk, and a removal condition.
-3. Change the owner of the contract by its instructions; keep other people's work.
+3. Make the change at the owner of the contract, following its instructions; preserve other people's work.
    If splitting is permitted — assign areas and results; the lead checks compatibility.
 4. Check the changed contract and the affected boundaries by the [verification method](shared/verification.md).
 5. Update the related documents. A useful finding can be kept through [learning](shared/learning.md).

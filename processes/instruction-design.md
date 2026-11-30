@@ -12,14 +12,14 @@ Language and boundaries are set by the [standard](../standards/instructions.md).
    and check. Do not turn a reference capability into a general obligation.
 4. Reconcile the neighbouring contracts: route choice, passed context, return of the result
    and stopping. The change does not widen authority and does not hide a constraint.
-   Introduce meaningful changes to the workspace's rules of work by assignment or
+   Introduce changes in the meaning of the workspace's rules of work by assignment or
    agreement with the owner.
 5. Check an ordinary case and a significant counterexample: a simple task stays simple,
    a risk gets the needed action. Check a changed route on a close case
    where it must not fire. Call a text review a review. Confirm the claimed
    behaviour with a bounded actual probe; an expensive or hard-to-reverse result — with a check
    of repeatability and significant failure. When comparing executors,
-   fix the model, context and interface.
+   hold the model, context and interface constant.
 6. Update the owner and the actual dependent entries consistently. Check documents with
    `./tools/workspace check`, changed mechanics — with tests, a changed product
    prompt — on the product's outputs.

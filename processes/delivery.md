@@ -7,8 +7,8 @@ When needed: a commit, integration, handover, publication or environment change 
    from the owner: for code — in the part's `AGENTS.md` and the [section below](#from-branch-to-main), otherwise through the [project](../project.md).
 2. Finish the substantive work, including fixing an instruction that the change
    made wrong. Its handover is part of the permitted delivery of the current result.
-   Fix the candidate — a revision, a digest or a list
-   of files — and check exactly it ([verification](shared/verification.md), including the owner's dry run).
+   Pin the candidate — a revision, a digest or a list
+   of files — and check exactly that ([verification](shared/verification.md), including the owner's dry run).
    The check failed — return to the owner's work: for code — [engineering](engineering.md).
 3. If the delivery changes data or a contract with consumers, or its effect is irreversible —
    determine dependencies, compatibility, state preservation, observation, stopping

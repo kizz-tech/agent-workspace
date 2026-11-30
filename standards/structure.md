@@ -80,7 +80,7 @@ Shared is what is accepted into `main`, the order — [delivery](../processes/de
 There are no personal branches and no personal version of shared texts; sensitive material stays outside Git, because
 read access is to the whole repository at once.
 
-A method keeps one owner; an applied deviation sits next to its subject and links to the method.
+A method keeps one owner; a project-specific difference sits next to its subject and links to the method.
 Applicable constraints stay available at the owner of the action.
 
 ## Discovery

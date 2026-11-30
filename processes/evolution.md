@@ -12,7 +12,7 @@ check; a new way — with a proportionate probe.
    Introduce a new layer or type of material only for a separate consumer,
    responsibility or life cycle.
 3. Take a significant choice through [design](decision-design.md): first the target
-   design, then the complete next step. Change a meaningful instruction through
+   design, then the complete next step. Change the meaning of an instruction through
    [authoring](instruction-design.md). A script creates and checks form; significance
    and choice are decided by the executor and the owner of the decision.
 4. Apply the change and reconcile the actual consumers: entries, tools and contracts.
