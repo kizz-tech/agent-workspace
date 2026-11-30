@@ -11,6 +11,7 @@ with an answer or a verified edit. Open a shared method when needed; a link by i
 | Choose a design or a direction | [Decision design](decision-design.md) |
 | Create or change an instruction, role, prompt | [Authoring](instruction-design.md) |
 | Answer an unknown question | [Research](research.md) |
+| Keep an article, report, transcript or archive | [Taking in a source](../knowledge/README.md#taking-in-a-source) |
 | Fix, create, refactor, stabilize | [Engineering](engineering.md) |
 | Create text, design, marketing material, video | [Content](content.md) |
 | Handle a request or a state, perform an operation | [Operations](operations.md) |
