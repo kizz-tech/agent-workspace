@@ -1,9 +1,14 @@
 # {{title}}
 
-Conditions: where the claim is true and where it is not checked.
+Conditions: when and where does the claim hold? Include any limit that changes the answer.
 
-Explanation, if it changes the application.
+For a comparison, give the baseline, alternative, metric and sample alongside the result.
 
-Grounds: date — what is established and what is not — source.
-Open: the unknown that can change the action.
-Links: hub, neighbouring notes, constraining decisions, cases.
+Grounds: date, source and what it establishes.
+Recheck: how to verify the claim. For code, give the revision and file path. For a measurement, describe how to repeat it.
+Open: what could change the conclusion?
+Links: hub, related notes, decisions and cases.
+
+## History
+
+Keep this section only if the previous state helps explain the claim. Date it and say what replaced it.
