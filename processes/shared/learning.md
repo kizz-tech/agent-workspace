@@ -11,6 +11,17 @@ in a case or an existing topic: the fact, the available context, the source and 
 A signal needs no investigation, ID, priority or obligation to fix.
 A link to a topic helps find it at the needed choice. Without anything new and useful no record is needed.
 
+## Disputed claims
+
+When a new observation challenges a claim, identify the step that depends on it.
+Correct a known error at its source. For an unresolved question, link from the decision point
+to the note or case with the prior evidence, changed condition and observation that would settle it.
+Continue independent work. Update the claim and affected step once the evidence arrives.
+
+Keep the required outcome separate from the implementation and its test. For example,
+preventing duplicate charges survives a queue change. A replay test tied to the old queue may not.
+For a failed approach keep the conditions, observed failure and what would justify another attempt.
+
 ## Reuse
 
 1. Take an explanation or an episode and distinguish the observation, the assumed mechanism

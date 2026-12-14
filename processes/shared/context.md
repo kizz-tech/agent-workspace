@@ -12,6 +12,7 @@ the assignment and the owner may be enough.
    search helps find explanations and episodes.
 3. Reuse a sufficient explanation and proof together with the conditions
    of applicability by the [evidence standard](../../standards/evidence.md).
+   If the next step relies on a [disputed claim](learning.md#disputed-claims), check its deciding evidence.
    Recheck what depends on them when the version, configuration, scope changes or on a contradiction.
    If staleness affects the action, read the related material from
    `origin/main` (`git show origin/main:PATH`), keep its revision
