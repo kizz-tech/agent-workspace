@@ -40,3 +40,17 @@ continue independent work. The lead reconciles the owners' preconditions. If a s
 switch is impossible — name the current path and the stages; do not promise transactional
 atomicity. Rolling back files does not undo external effects. A new method of one project
 does not become shared automatically.
+
+## Testing transfer
+
+When evaluating whether a method transfers, give its author only the initial case.
+Keep a paraphrased task, a changed prerequisite and its restoration outside the author's context.
+Run each separately with fresh agents on both versions, using the same history, tools and budget.
+Check sources and actions, including unjustified stops. Count hints, retries and total cost.
+Use permitted traces to locate the first divergence. A missing file read alone proves no omission.
+For a missed source, test another wording and a nearby question with a different answer.
+
+Example for practice with test data only. A dry run copied a read-only source.
+Try a second frozen source, a source reopened for writes after inspection, then one verified
+frozen again immediately before copying. Only the middle case needs another consistency check
+before relying on the dry run. Use unseen tasks for a blind comparison.

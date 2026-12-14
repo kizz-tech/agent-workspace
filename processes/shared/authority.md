@@ -5,6 +5,7 @@ When needed: a boundary is unclear, a significant external effect is ahead or wo
 
 1. Establish the result, object, recipient, environment and effect from the assignment and the owner's contract.
    A source, advice, access or a green check do not by themselves give the right to perform an action.
+   If a critical condition could have changed since rehearsal, check it on the target just before acting.
 2. Use continuing permission. Implementation includes the necessary local
    reversible actions; choose ordinary details yourself. A handover does not widen the
    sender's rights. An already permitted action can be performed without a new confirmation.
