@@ -15,6 +15,8 @@ with an answer or a verified edit. Open a shared method when needed; a link by i
 | Fix, create, refactor, stabilize | [Engineering](engineering.md) |
 | Create text, design, marketing material, video | [Content](content.md) |
 | Handle a request or a state, perform an operation | [Operations](operations.md) |
+| Find silent failures and regressions while alerts stay quiet | [Diagnostics](diagnostics.md) |
+| Speed up a user path, smooth peak load | [Optimization](optimization.md) |
 | Hand over, integrate, publish | [Delivery](delivery.md) |
 | Review related knowledge on request or after accumulated contradiction | [Knowledge maintenance](knowledge-maintenance.md) |
 | Improve the way of working | [Evolution](evolution.md) |

@@ -39,7 +39,7 @@ class WorkspaceTest(unittest.TestCase):
         (self.root / ".gitignore").write_text(".local/\nwork/\noutputs/*\n!outputs/README.md\n")
         for kind in ("case", "knowledge", "decision"):
             (self.root / "templates" / f"{kind}.md").write_text("# {{title}}\n" + ("\nstatus: proposed\n" if kind == "decision" else ""))
-        for module in ("workspace_cli.py", "parts.py"):
+        for module in ("workspace_cli.py", "workspace_agent_config.py", "workspace_drift.py", "parts.py"):
             shutil.copyfile(MODULE_PATH.parent / module, self.root / "tools" / module)
         entry = self.root / "tools" / "workspace"
         entry.write_text("#!/usr/bin/env python3\nfrom pathlib import Path\nfrom workspace_cli import main\nraise SystemExit(main(Path(__file__).resolve().parent.parent))\n")
@@ -50,6 +50,21 @@ class WorkspaceTest(unittest.TestCase):
 
     def write_config(self):
         (self.root / "workspace.json").write_text(json.dumps(self.config))
+
+    def cli(self, command, status=0, root=None):
+        entry = (root or self.root) / "tools/workspace"
+        result = subprocess.run([sys.executable, "-B", str(entry), command], capture_output=True, text=True)
+        self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+        return json.loads(result.stdout)
+
+    def git(self, *argv):
+        return subprocess.run(["git", "-C", str(self.root), *argv], env=w.git_environment(),
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    def snapshot(self):
+        self.git("add", "-A")
+        self.git("-c", "user.name=test", "-c", "user.email=t@example.invalid", "commit", "-qm", "snapshot")
+        return self.git("rev-parse", "HEAD")
 
     def package(self, name="test-export"):
         return w.package(self.root, args(name=name))
@@ -164,6 +179,154 @@ class WorkspaceTest(unittest.TestCase):
         report = w.check(self.root, args())
         self.assertFalse(report["ok"])
         self.assertEqual(len(report["documentation"]["failures"]), 2)
+
+    def test_check_optional_and_valid_agent_configs(self):
+        self.assertEqual(self.cli("check")["agent_config"], {"checked": [], "failures": []})
+        (self.root / ".codex/agents").mkdir(parents=True)
+        (self.root / ".codex/agents/reviewer.toml").write_text("model = 'local'\n")
+        (self.root / ".codex/config.toml").write_text(
+            "[agents]\nmax_threads = 2\n[agents.reviewer]\nconfig_file = 'agents/reviewer.toml'\n"
+            "[mcp_servers.local]\ncommand = 'tool'\n[mcp_servers.remote]\nurl = 'https://example.org'\n")
+        (self.root / ".claude").mkdir()
+        (self.root / ".claude/settings.json").write_text("{}")
+        (self.root / ".agents/skills/demo").mkdir(parents=True)
+        (self.root / ".agents/skills/demo/SKILL.md").write_text("# Skill\n")
+        (self.root / ".claude-plugin").mkdir()
+        (self.root / ".claude-plugin/marketplace.json").write_text(
+            json.dumps({"plugins": [{"skills": ["./.agents/skills/demo"]}]}))
+        report = self.cli("check")
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["agent_config"]["failures"], [])
+        self.assertCountEqual(report["agent_config"]["checked"],
+                              [".codex/config.toml", ".claude/settings.json", ".claude-plugin/marketplace.json"])
+
+    def test_check_rejects_invalid_agent_config_syntax_and_shapes(self):
+        for name, data in ((".codex/config.toml", "[broken"), (".claude/settings.json", "{"),
+                           (".claude/settings.json", "[]"), (".claude-plugin/marketplace.json", "null"),
+                           (".claude-plugin/marketplace.json", '{"plugins": {}}')):
+            with self.subTest(name=name, data=data):
+                path = self.root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(data)
+                report = self.cli("check", 1)
+                self.assertFalse(report["ok"])
+                self.assertEqual(report["agent_config"]["failures"][0]["file"], name)
+                path.unlink()
+
+    def test_check_agent_missing_transport_and_invalid_config_files(self):
+        codex = self.root / ".codex"
+        codex.mkdir()
+        (codex / "escape").symlink_to(self.root / "README.md")
+        (codex / "config.toml").write_text(
+            "[mcp_servers.broken]\nargs = []\n[agents.missing]\nconfig_file = 'missing.toml'\n"
+            "[agents.empty]\n[agents.outside]\nconfig_file = '../README.md'\n"
+            "[agents.link]\nconfig_file = 'escape'\n[agents.directory]\nconfig_file = '.'\n")
+        failures = self.cli("check", 1)["agent_config"]["failures"]
+        self.assertCountEqual([item["reason"].split(":")[0] for item in failures],
+                              ["mcp_servers.broken", "agents.missing.config_file", "agents.empty.config_file",
+                               "agents.outside.config_file", "agents.link.config_file", "agents.directory.config_file"])
+
+    def test_check_marketplace_requires_local_skill_file_inside_workspace(self):
+        (self.root / ".claude-plugin").mkdir()
+        (self.base / "SKILL.md").write_text("# Outside\n")
+        (self.root / "escape").symlink_to(self.base)
+        (self.root / ".claude-plugin/marketplace.json").write_text(json.dumps({
+            "plugins": [{"skills": ["./missing", "./projects"]}, {"skills": ["../", "./escape"]}]}))
+        failures = self.cli("check", 1)["agent_config"]["failures"]
+        self.assertEqual(len(failures), 4)
+        self.assertTrue(all("SKILL.md" in item["reason"] for item in failures))
+
+    def test_drift_unavailable_outside_git_and_before_first_commit(self):
+        report = self.cli("drift")
+        self.assertFalse(report["available"])
+        self.assertIn("git", report["reason"].lower())
+        self.git("init", "-q")
+        report = self.cli("drift")
+        self.assertFalse(report["available"])
+        self.assertIn("HEAD", report["reason"])
+
+    def test_drift_unavailable_in_shallow_clone(self):
+        self.git("init", "-q")
+        self.snapshot()
+        clone = self.base / "shallow"
+        self.git("clone", "--depth=1", self.root.as_uri(), str(clone))
+        report = self.cli("drift", root=clone)
+        self.assertFalse(report["available"])
+        self.assertIn("shallow", report["reason"].lower())
+
+    def test_drift_flags_modified_and_deleted_citations_but_ignores_reverts(self):
+        self.git("init", "-q")
+        (self.root / "knowledge/topic.md").write_text(
+            "Recheck: 20261225 and 1234567. See `tools/a.py:42` and [file](../tools/b.py#L1).\n")
+        a, b = self.root / "tools/a.py", self.root / "tools/b.py"
+        a.write_text("before")
+        b.write_text("before")
+        baseline = self.snapshot()
+        a.write_text("after")
+        b.unlink()
+        head = self.snapshot()
+        report = self.cli("drift")
+        self.assertTrue(report["available"])
+        self.assertEqual(report["head"], head)
+        self.assertFalse(report["uncommitted_changes_present"])
+        self.assertEqual(report["checked_notes"], 1)
+        self.assertEqual(report["stale"], [{"note": "knowledge/topic.md", "baseline": baseline,
+                                            "changed": ["tools/a.py"], "deleted": ["tools/b.py"]}])
+        a.write_text("before")
+        b.write_text("before")
+        self.snapshot()
+        self.assertEqual(self.cli("drift")["stale"], [])
+
+    def test_drift_explicit_revision_takes_precedence_over_note_commit(self):
+        self.git("init", "-q")
+        source = self.root / "tools/demo.py"
+        source.write_text("original")
+        base = self.snapshot()
+        revision = base[:10] if not base[:10].isdigit() else base
+        source.write_text("new")
+        (self.root / "knowledge/claim.md").write_text(f"Recheck: `{revision}` in `tools/demo.py`\n")
+        self.snapshot()
+        report = self.cli("drift")
+        self.assertEqual(report["stale"][0]["baseline"], revision)
+        self.assertEqual(report["stale"][0]["changed"], ["tools/demo.py"])
+        self.assertTrue(self.cli("check")["ok"])
+
+    def test_drift_unresolved_and_uncommitted_notes_and_working_tree(self):
+        self.git("init", "-q")
+        (self.root / "knowledge/bad.md").write_text("Recheck: deadbeef in `workspace.json`\n")
+        (self.root / "knowledge/valid.md").write_text("See `workspace.json`\n")
+        self.snapshot()
+        (self.root / "knowledge/new.md").write_text("See `workspace.json`\n")
+        (self.root / "workspace.json").write_text("{}")
+        report = self.cli("drift")
+        self.assertEqual(report["stale"], [])
+        self.assertEqual(report["checked_notes"], 1)
+        self.assertTrue(report["uncommitted_changes_present"])
+        self.assertIn("Uncommitted", report["meaning"])
+        bad, new = report["unresolved"]
+        self.assertEqual(bad, {"note": "knowledge/bad.md", "unresolved_revisions": ["deadbeef"]})
+        self.assertEqual(new["note"], "knowledge/new.md")
+        self.assertIn("baseline", new["reason"])
+
+    def test_drift_uses_only_exact_local_paths_and_recheck_decisions(self):
+        self.git("init", "-q")
+        (self.root / "knowledge/topic.md").write_text(
+            "Recheck: [choice](../decisions/one.md) and `./tools/cfg.toml`.\n"
+            "See `decisions/two.md`, `README.md`, `demo.py`, [outside](../../tools/demo.py), "
+            "[remote](https://example.org/tools/demo.py), `tools/*.py`.\n"
+            "```\nRecheck: deadbeef `tools/demo.py`\n```\n")
+        (self.root / "knowledge/README.md").write_text("See `tools/demo.py`\n")
+        (self.root / "knowledge/sources").mkdir()
+        (self.root / "knowledge/sources/raw.md").write_text("See `tools/demo.py`\n")
+        files = ("decisions/one.md", "decisions/two.md", "README.md", "tools/demo.py", "tools/cfg.toml")
+        for value in ("before", "after"):
+            for name in files:
+                (self.root / name).write_text(value)
+            self.snapshot()
+        report = self.cli("drift")
+        self.assertEqual(report["checked_notes"], 1)
+        self.assertEqual(report["unresolved"], [])
+        self.assertEqual(report["stale"][0]["changed"], ["decisions/one.md", "tools/cfg.toml"])
 
     def test_doc_links_must_survive_a_clean_clone(self):
         for relative in ("work/note.md", "outputs/report.md", "projects/app/AGENTS.md", ".local/journal.md"):

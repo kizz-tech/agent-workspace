@@ -508,7 +508,13 @@ def doc_links(root):
 def check(root, args):
     cfg = load_config(root)
     links = doc_links(root)
-    return {"ok": not links["failures"], "schema": cfg["schema"], "parts": len(cfg["parts"]), "documentation": links}
+    agent_config = mechanics("workspace_agent_config").check(root)
+    return {"ok": not (links["failures"] or agent_config["failures"]), "schema": cfg["schema"],
+            "parts": len(cfg["parts"]), "documentation": links, "agent_config": agent_config}
+
+
+def drift(root, args):
+    return mechanics("workspace_drift").drift(root)
 
 
 def git_read(path, argv):
@@ -698,6 +704,7 @@ def parser():
     for command in ("check", "doctor"):
         sub.add_parser(command)
     sub.add_parser("status")
+    sub.add_parser("drift", help="report knowledge citations changed since their baseline")
     find = sub.add_parser("search", help="literal text discovery, never obligation resolution")
     find.add_argument("query")
     find.add_argument("--scope", choices=(*SCOPES, "all"), default="all")
@@ -739,7 +746,7 @@ def main(root=None, argv=None):
     try:
         handlers = {"check": check, "status": status_report, "doctor": doctor, "search": search, "run": run_check, "new": new_record,
                     "changed": parts_changed, "verify": parts_verify, "boundaries": parts_boundaries,
-                    "up": product_up}
+                    "up": product_up, "drift": drift}
         result = handlers[args.command](root, args)
         if args.command == "search" and not args.json:
             for item in result["matches"]:
@@ -749,6 +756,8 @@ def main(root=None, argv=None):
                 print(json.dumps(error, ensure_ascii=False), file=sys.stderr)
         else:
             emit(result)
+        if args.command == "drift":
+            return 0
         return result["exit_code"] if args.command == "up" else (0 if result["ok"] else 1)
     except (ValueError, RuntimeError, OSError, UnicodeError, subprocess.SubprocessError) as e:
         emit({"ok": False, "error": str(e)})

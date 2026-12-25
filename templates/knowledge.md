@@ -5,9 +5,12 @@ Conditions: when and where does the claim hold? Include any limit that changes t
 For a comparison, give the baseline, alternative, metric and sample alongside the result.
 
 Grounds: date, source and what it establishes.
-Recheck: how to verify the claim. For code, give the revision and file path. For a measurement, describe how to repeat it.
+Recheck: at `<git-revision>` compare `<path/to/file.ext>` and `<decisions/name.md>`, then how to verify the claim.
 Open: what could change the conclusion?
 Links: hub, related notes, decisions and cases.
+
+For code or a decision, keep the revision and the tracked paths from the repository root in backticks
+on the `Recheck:` line itself. For a measurement, describe there how to repeat it.
 
 ## History
 

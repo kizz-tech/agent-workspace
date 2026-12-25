@@ -10,6 +10,7 @@ Exit code 1 means `ok: false` or an error; `up` passes through the exit code of 
 
 ```sh
 ./tools/workspace check
+./tools/workspace drift
 ./tools/workspace doctor
 ./tools/workspace status
 ./tools/workspace search 'reason for the choice' --scope decisions
@@ -44,6 +45,31 @@ A product is the unit of local launch and check; a part is the unit of build and
 `check` — the `workspace.json` schema, local Markdown links and anchors, paths of a specific computer.
 A link target is a workspace document or a file tracked by Git; a link into `work/`, `outputs/`,
 `.local/` or outside is an error, because a clean clone does not have them. `check` does not check part code.
+
+When present, the following files also appear in `agent_config.checked`. Any entry in
+`agent_config.failures` makes `check` fail. These checks run locally without starting an agent or server.
+
+- `.codex/config.toml` must parse as TOML. Each MCP server needs a nonempty `command` or `url`.
+  Each named agent needs a `config_file` pointing to a regular file inside `.codex/`.
+- `.claude/settings.json` and `.claude-plugin/marketplace.json` must be JSON objects.
+  Each local plugin skill path in the marketplace must contain a regular `SKILL.md` inside the repository.
+
+`drift` looks for changed evidence in `knowledge/*.md`, excluding the index `README.md`.
+It is advisory and exits 0 even when it finds stale notes or history is unavailable.
+Outside a Git repository, before the first commit or in a shallow clone, it reports
+`available: false` and a reason. It runs separately from `check`.
+
+Use note-relative Markdown links or backticked repository paths, optionally with a line number.
+For example, write `Recheck: abc1234` followed by a path such as `tools/parts.py:20`.
+The revision must have 7–40 lowercase hex digits including a letter. Without one, the baseline
+is the last commit that touched the note. Only exact tracked paths count. Markdown files
+are ignored except for decisions explicitly cited on a `Recheck:` line.
+
+`checked_notes` counts notes with a baseline and at least one tracked citation. `stale`
+lists changed and deleted paths by comparing file contents at the baseline and `HEAD`.
+Reverted edits disappear from the report. Review the claim before changing it.
+`unresolved` lists unknown revisions, notes without a baseline and read errors.
+`uncommitted_changes_present` flags local edits, which are outside the Git comparison.
 
 `doctor` — Python and the programs from `prerequisites` and the first `argv` element of checks.
 It does not check versions, credentials or installed dependencies.
