@@ -52,19 +52,48 @@ change affects, runs their checks and guards the boundaries between parts.
 | `.claude/settings.json`, `.codex/config.toml` | What the agent may do and see in this repository |
 | `work/`, `outputs/`, `.local/` | Temporary files, exports and personal data; kept out of Git |
 
-## Quick start
+## Two ways to use it
+
+Skills say **how** to run a practice. The workspace holds **what is true** in your project across sessions (boundaries, decisions, failed attempts, checks). Start with a single skill in any existing repo, or adopt the full workspace when agents keep losing project context between sessions.
+
+### Option 1 — Start with a skill (any existing repo)
+
+The skills in `.agents/skills/` are self-contained and work outside the full workspace:
+
+```sh
+# Universal (Claude Code, Codex, Cursor, Antigravity via skills.sh)
+npx skills add kizz-tech/agent-workspace --skill council
+
+# Or install all skills from this repo
+npx skills add kizz-tech/agent-workspace
+```
+
+In Claude Code, you can also install via the native plugin marketplace in one step:
+
+```text
+/plugin install council --marketplace kizz-tech/agent-workspace
+# Or both skills together:
+/plugin install agent-workspace-skills --marketplace kizz-tech/agent-workspace
+```
+
+### Option 2 — Full agent workspace
 
 Requirements: Git and Python 3.11+ on macOS or Linux.
 
+**New repository (greenfield):**
+
 ```sh
-git clone <this repository> my-workspace
+gh repo create my-workspace --template kizz-tech/agent-workspace --clone
+# or: git clone https://github.com/kizz-tech/agent-workspace.git my-workspace
 cd my-workspace
 ./tools/workspace doctor                  # prerequisites
 ./tools/workspace check                   # workspace.json, documents and links
 ./tools/workspace verify --product example
 ```
 
-Open the folder in Claude Code or Codex. Claude Code reads `CLAUDE.md`, which imports
+**Existing repository (brownfield):** keep your existing code layout; copy `AGENTS.md`, `CLAUDE.md`, `processes/`, `standards/`, `decisions/`, `knowledge/`, `cases/`, `.agents/skills/`, `tools/`, and `workspace.json` into your repo root, then register your existing code directory in `workspace.json` and `projects/README.md`.
+
+Open the folder in Claude Code, Codex, or Antigravity. Claude Code reads `CLAUDE.md`, which imports
 `AGENTS.md`; Codex reads `AGENTS.md` and applies `.codex/config.toml` once you mark the
 project as trusted.
 

@@ -51,19 +51,48 @@
 | `.claude/settings.json`, `.codex/config.toml` | Что агенту можно делать и видеть в этом репозитории |
 | `work/`, `outputs/`, `.local/` | Временные файлы, выгрузки и личные данные; вне Git |
 
-## Быстрый старт
+## Два способа использования
+
+Скиллы описывают, **как** выполнить приём. Воркспейс хранит, **что истинно** в вашем проекте между сессиями (границы, решения, неудачные попытки, проверки). Можно начать с одного скилла в любом существующем репозитории или развернуть полный воркспейс, когда агенты начинают терять контекст между сессиями.
+
+### Вариант 1 — Начать со скилла (для любого существующего репо)
+
+Скиллы в `.agents/skills/` полностью самодостаточны и работают отдельно от воркспейса:
+
+```sh
+# Универсально (Claude Code, Codex, Cursor, Antigravity через skills.sh)
+npx skills add kizz-tech/agent-workspace --skill council
+
+# Или поставить все скиллы репозитория
+npx skills add kizz-tech/agent-workspace
+```
+
+В Claude Code можно также поставить через встроенный маркетплейс плагинов одной командой:
+
+```text
+/plugin install council --marketplace kizz-tech/agent-workspace
+# Или оба скилла сразу:
+/plugin install agent-workspace-skills --marketplace kizz-tech/agent-workspace
+```
+
+### Вариант 2 — Полный воркспейс
 
 Нужны Git и Python 3.11+ на macOS или Linux.
 
+**Новый репозиторий:**
+
 ```sh
-git clone <этот репозиторий> my-workspace
+gh repo create my-workspace --template kizz-tech/agent-workspace --clone
+# или: git clone https://github.com/kizz-tech/agent-workspace.git my-workspace
 cd my-workspace
 ./tools/workspace doctor                  # предпосылки
 ./tools/workspace check                   # workspace.json, документы и ссылки
 ./tools/workspace verify --product example
 ```
 
-Откройте папку в Claude Code или Codex. Claude Code читает `CLAUDE.md`, который импортирует
+**Существующий репозиторий:** оставьте текущую структуру кода; скопируйте в корень `AGENTS.md`, `CLAUDE.md`, `processes/`, `standards/`, `decisions/`, `knowledge/`, `cases/`, `.agents/skills/`, `tools/` и `workspace.json`, затем пропишите путь к существующему коду в `workspace.json` и `projects/README.md`.
+
+Откройте папку в Claude Code, Codex или Antigravity. Claude Code читает `CLAUDE.md`, который импортирует
 `AGENTS.md`; Codex читает `AGENTS.md` и применяет `.codex/config.toml`, когда проект отмечен
 доверенным.
 
