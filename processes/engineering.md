@@ -11,7 +11,8 @@ The model sets the goal; the actual implementation checks feasibility and transi
    Code boundaries are set by the [architecture](../standards/architecture.md); take a significant choice
    through [design](decision-design.md). Choose the minimal complete step.
    If you change content or presentation for the user, apply the criteria
-   of [material](content.md) to the affected part.
+   of [material](content.md) to the affected part; for any visible change, name the affected
+   adjacent screens, terms and states and check them yourself.
    Compatibility and temporary duplication need a proven consumer, state
    or risk, and a removal condition.
 3. Make the change at the owner of the contract, following its instructions; preserve other people's work.
