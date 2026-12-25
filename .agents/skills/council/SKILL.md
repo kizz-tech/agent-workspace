@@ -1,6 +1,6 @@
 ---
 name: council
-description: "Read-only multi-perspective council (2+ independent views, preferably different model families) for tradeoff deliberation. Run proactively on foundational/costly-to-reverse choices where a meaning or guarantee changes (even with one visible option) or clear tradeoff forks in UX, product, or architecture; on product/UX choices with unset priority, deliver a Decision Card before coding instead of deciding for the user. Skip routine edits, compatible extensions, and peripheral code behind stable contracts."
+description: "Read-only tradeoff council (2+ independent loss lenses, preferably different model families) for architectural and product deliberation. Run proactively on foundational/costly-to-reverse choices where a meaning or guarantee changes (even with one visible option) or clear tradeoff forks in UX, product, or architecture; on product/UX choices with unset priority, deliver a Decision Card before coding instead of deciding for the user. Skip routine edits, compatible extensions, and peripheral code behind stable contracts."
 ---
 
 # Council (tradeoff deliberation)
@@ -26,13 +26,16 @@ Skip routine edits, clear bugs, executing a settled plan, and peripheral impleme
 ## Protocol
 
 1. **Neutral factual brief:** goal, constraints, current options, revision/SHA, and exact file paths (for UX, include adjacent screens, entry points, terms, and edge states). Permit targeted verification of raw source files and explicitly invite participants to challenge the framing itself.
-2. **Roster & limits:** default **2 independent read-only participants, 1 round** (prefer different model families when your client supports cross-provider delegation; if only one family is available, run two independent criteria). Add a 3rd for a separate risk axis; 4 rarely on systemic irreversible choices. No edits, no further delegation, stay within granted permissions. A delegated executor does not launch a council itself — it returns the fork to the lead. If a participant fails, report the incomplete council — never present one pass as a council.
+2. **Lenses, roster & limits:** default **2 independent read-only participants, 1 round**. Assign every participant a **distinct loss axis (lens)** tailored to the fork — it specifies *which loss to search for first*, not *which side to defend* ("no real difference on my axis" and agreeing on the same option are valid outcomes). Default pairs (not a closed list):
+   - *architecture / technical:* (a) boundaries, invariants, and guarantees vs (b) full cost of implementation, verification, migration, and the next change;
+   - *product / UX:* (a) user goal and primary flow vs (b) fit with the whole product and simplification.
+   Prefer different model families when your client supports cross-provider delegation to reduce shared blind spots; with a single model family, run the exact same protocol. Add a 3rd participant for a separate risk axis; 4 rarely on systemic irreversible choices. No edits, no further delegation, stay within granted permissions. A delegated executor does not launch a council itself — it returns the fork to the lead. If a participant fails, report the incomplete council — never present one pass as a council.
 3. **Participant contract (`<=250 words`, parallel before exchange):**
    - position + **conscious sacrifice** (what we live with);
    - rejected option + **main risk or acceptable-loss boundary**;
-   - **what the brief or framing missed** (or "nothing");
+   - **what the brief, framing, or assigned axes missed** (or "nothing");
    - **refutation condition** (what would overturn this position).
-4. **Compare & optional Round 2:** if Round 1 is unanimous, check whether both relied on the same unverified premise. Open one short targeted second round (dropping model labels) only on an objection that could change the choice. Resolve facts with evidence, priorities with their owner; no voting, averaging, or Frankenstein compromises.
+4. **Compare & optional Round 2:** if Round 1 is unanimous across opposing lenses, check whether both relied on the same unverified premise. Open one short targeted second round (dropping model labels) only on an objection that could change the choice. Resolve facts with evidence, priorities with their owner; no voting, averaging, or Frankenstein compromises. Explicitly name which surfaced loss confirmed or changed the decision.
 5. **Two output formats:**
    - **Technical (4 lines):** roster, choice, conscious sacrifice, rejected losses & open risks (keep a full objection log only for heavy choices or ADRs).
    - **Product / UX (Decision Card <=1 screen):** (1) lead recommendation + 1 question on acceptable loss; (2) 2–3 clean options (*user-visible effect* / *conscious sacrifice* / *platform impact*); (3) rejected losses. Debate details on request.
