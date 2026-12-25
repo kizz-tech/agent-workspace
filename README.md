@@ -39,7 +39,7 @@ change affects, runs their checks and guards the boundaries between parts.
 | `AGENTS.md` | The agent's entry: a map of addresses. `CLAUDE.md` imports it |
 | `project.md` | Subject, participants, owners, environments, tools and access |
 | `direction.md` | The current goal and the next complete step |
-| `processes/` | Routes by result: engineering, research, decision design, delivery, operations and more; `shared/` holds common methods (context, authority, verification, finalization, learning) |
+| `processes/` | Routes by result: engineering, research, decision design, delivery, operations and more; `shared/` holds common methods (context, authority, council, verification, finalization, learning) |
 | `standards/` | Contracts: placement, language of instructions, evidence, principles, architecture, commits |
 | `decisions/` | Accepted choices with scope, reason and the rejected alternative |
 | `knowledge/` | Lasting subject understanding: one claim per note, hubs per area |
@@ -48,7 +48,7 @@ change affects, runs their checks and guards the boundaries between parts.
 | `tools/` | The `workspace` CLI (Python 3.11+, no dependencies), its tests and reference |
 | `projects/` | Code parts; here one minimal `example` part |
 | `workspace.json` | Registry of parts, their checks and products |
-| `.agents/skills/` | Workspace skills; `.claude/skills` links to the same folder |
+| `.agents/skills/` | Workspace skills (`git-commit`, `council`); `.claude/skills` links to the same folder |
 | `.claude/settings.json`, `.codex/config.toml` | What the agent may do and see in this repository |
 | `work/`, `outputs/`, `.local/` | Temporary files, exports and personal data; kept out of Git |
 
